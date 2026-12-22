@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pak Tools - Free Online Tools</title>
+</head>
+<body>
+<div style="font-family:Arial; text-align:center; max-width:700px; margin:auto;">
+
+<h1 style="color:#4CAF50;">Pak Tools - Free Online Tools</h1>
+<p>All Tools Are Completely Free. Use Any Tool.</p>
+<hr>
+
+<!-- TOOL 1 -->
+<div style="border:2px solid #4CAF50; padding:20px; border-radius:15px; margin-bottom:20px;">
+<h2>1. Age Calculator</h2>
+<p>Enter Your Date of Birth:</p>
+<input type="number" id="day" placeholder="Day" style="padding:10px; width:70px; font-size:16px;">
+<input type="number" id="month" placeholder="Month" style="padding:10px; width:80px; font-size:16px;">
+<input type="number" id="year" placeholder="Year" style="padding:10px; width:90px; font-size:16px;">
+<br><br>
+<button onclick="calcAge()" style="padding:10px 20px; background:#4CAF50; color:white; border:none; border-radius:8px;">Calculate</button>
+<h3 id="result"></h3>
+</div>
+
+<!-- TOOL 2 -->
+<div style="border:2px solid #2196F3; padding:20px; border-radius:15px; margin-bottom:20px;">
+<h2>2. Word Counter</h2>
+<textarea id="text" rows="5" placeholder="Write Your Text Here..." style="padding:10px; width:90%; font-size:16px;"></textarea>
+<br><br>
+<button onclick="countWords()" style="padding:10px 20px; background:#2196F3; color:white; border:none; border-radius:8px;">Count</button>
+<h3 id="result2"></h3>
+</div>
+
+<!-- TOOL 3 -->
+<div style="border:2px solid #FF9800; padding:20px; border-radius:15px; margin-bottom:20px;">
+<h2>3. BMI Calculator</h2>
+<input type="number" id="weight" placeholder="Weight in KG" style="padding:10px; font-size:16px;">
+<br><br>
+<input type="number" id="height" placeholder="Height in Feet" style="padding:10px; font-size:16px;">
+<br><br>
+<button onclick="calcBMI()" style="padding:10px 20px; background:#FF9800; color:white; border:none; border-radius:8px;">Check</button>
+<h3 id="result3"></h3>
+</div>
+
+<p>© 2026 Pak Tools - All Tools Are Free</p>
+
+<script>
+function calcAge(){
+let d=document.getElementById("day").value;
+let m=document.getElementById("month").value;
+let y=document.getElementById("year").value;
+if(!d || !m || !y){document.getElementById("result").innerHTML="Please Enter Day, Month and Year!";return;}
+let birth=new Date(y,m-1,d); let today=new Date();
+let age=today.getFullYear()-birth.getFullYear();
+let mm=today.getMonth()-birth.getMonth();
+if(mm<0 || (mm===0 && today.getDate()<birth.getDate())){age--;}
+document.getElementById("result").innerHTML="Your Age: "+age+" Years";
+}
+function countWords(){
+let t=document.getElementById("text").value.trim();
+if(t==""){document.getElementById("result2").innerHTML="Please Write Something First!";return;}
+let words=t.split(/\s+/).length;
+document.getElementById("result2").innerHTML="Words: "+words+" | Characters: "+t.length;
+}
+function calcBMI(){
+let w=document.getElementById("weight").value;
+let h=document.getElementById("height").value;
+if(!w || !h){document.getElementById("result3").innerHTML="Please Enter Both Values!";return;}
+let meter=h*0.3048; let bmi=w/(meter*meter);
+let msg=bmi<18.5?" - Underweight":bmi<25?" - Perfectly Fit":bmi<30?" - Overweight":" - Very Overweight";
+document.getElementById("result3").innerHTML="Your BMI: "+bmi.toFixed(1)+msg;
+}
+</script>
+</div>
+</body>
+</html>
