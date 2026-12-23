@@ -132,5 +132,63 @@ function square(){let n=document.getElementById("sqNum").value;document.getEleme
 function evenOdd(){let n=document.getElementById("eoNum").value;document.getElementById("eoR").innerHTML=n%2==0?"Even Number Hai":"Odd Number Hai";}
 function lucky(){document.getElementById("luckyR").innerHTML=Math.floor(Math.random()*100)+1;}
 </script>
+<!-- 17 TOOLS START -->
+<div class="tool"><h2>BMI Calculator</h2><input type="number" id="w" placeholder="Wazan KG"><br><input type="number" id="h" placeholder="Height Feet"><br><button onclick="bmi()">Check Karein</button><h3 id="bmiR"></h3></div>
+
+<div class="tool"><h2>Discount Calculator</h2><input type="number" id="price" placeholder="Asal Qeemat"><br><input type="number" id="disc" placeholder="Discount %"><br><button onclick="discount()">Calculate</button><h3 id="discR"></h3></div>
+
+<div class="tool"><h2>Qist Calculator</h2><input type="number" id="loan" placeholder="Total Raqam"><br><input type="number" id="months" placeholder="Mahine"><br><button onclick="qist()">Qist Nikalein</button><h3 id="qistR"></h3></div>
+
+<div class="tool"><h2>Case Converter</h2><textarea id="caseT" placeholder="Yahan Likhein"></textarea><br><button onclick="upper()">BADE HARF</button> <button onclick="lower()">chote harf</button><h3 id="caseR"></h3></div>
+
+<div class="tool"><h2>Random Number</h2><input type="number" id="min" placeholder="Chota Number"><br><input type="number" id="max" placeholder="Bara Number"><br><button onclick="randomNum()">Number Nikalein</button><h1 id="randR"></h1></div>
+
+<div class="tool"><h2>Simple Calculator</h2><input type="number" id="n1" placeholder="Pehla Number"><br><input type="number" id="n2" placeholder="Dusra Number"><br><button onclick="add()">+</button> <button onclick="sub()">-</button> <button onclick="mul()">x</button> <button onclick="div()">/</button><h3 id="calcR"></h3></div>
+
+<div class="tool"><h2>Temperature Converter</h2><input type="number" id="celsius" placeholder="Celsius Likhein"><br><button onclick="temp()">Fahrenheit Karein</button><h3 id="tempR"></h3></div>
+
+<div class="tool"><h2>KG to Gram</h2><input type="number" id="kg" placeholder="KG Likhein"><br><button onclick="kgToGram()">Convert Karein</button><h3 id="kgR"></h3></div>
+
+<div class="tool"><h2>Feet to Inch</h2><input type="number" id="feet" placeholder="Feet Likhein"><br><button onclick="feetToInch()">Convert Karein</button><h3 id="feetR"></h3></div>
+
+<div class="tool"><h2>Text Repeater</h2><input type="text" id="repText" placeholder="Text Likhein"><br><input type="number" id="repNum" placeholder="Kitni Dafa"><br><button onclick="repeatText()">Repeat Karein</button><p id="repR"></p></div>
+
+<div class="tool"><h2>Age in Days</h2><input type="date" id="dob2"><br><button onclick="ageDays()">Din Nikalein</button><h3 id="daysR"></h3></div>
+
+<div class="tool"><h2>Interest Calculator</h2><input type="number" id="principal" placeholder="Raqam"><br><input type="number" id="rate" placeholder="Rate %"><br><button onclick="interest()">Calculate</button><h3 id="intR"></h3></div>
+
+<div class="tool"><h2>Tip Calculator</h2><input type="number" id="bill" placeholder="Bill Raqam"><br><input type="number" id="tipPer" placeholder="Tip %"><br><button onclick="tip()">Tip Nikalein</button><h3 id="tipR"></h3></div>
+
+<div class="tool"><h2>Area Calculator</h2><input type="number" id="length" placeholder="Lambai"><br><input type="number" id="width" placeholder="Chorai"><br><button onclick="area()">Area Nikalein</button><h3 id="areaR"></h3></div>
+
+<div class="tool"><h2>Square Calculator</h2><input type="number" id="sqNum" placeholder="Number Likhein"><br><button onclick="square()">Square Karein</button><h3 id="sqR"></h3></div>
+
+<div class="tool"><h2>Even Odd Checker</h2><input type="number" id="eoNum" placeholder="Number Likhein"><br><button onclick="evenOdd()">Check Karein</button><h3 id="eoR"></h3></div>
+
+<div class="tool"><h2>Lucky Number</h2><button onclick="lucky()">Lucky Number Nikalein</button><h1 id="luckyR"></h1></div>
+
+<script>
+function bmi(){let w=document.getElementById("w").value,h=document.getElementById("h").value;if(!w||!h)return document.getElementById("bmiR").innerHTML="Dono Likhein!";let m=h*0.3048;document.getElementById("bmiR").innerHTML="BMI: "+(w/(m*m)).toFixed(1);}
+function discount(){let p=document.getElementById("price").value,d=document.getElementById("disc").value;document.getElementById("discR").innerHTML="Dene Hain: "+(p-p*d/100).toFixed(0)+" Rupay";}
+function qist(){let l=document.getElementById("loan").value,m=document.getElementById("months").value;document.getElementById("qistR").innerHTML="Qist: "+(l/m).toFixed(0)+" Rupay";}
+function upper(){document.getElementById("caseR").innerHTML=document.getElementById("caseT").value.toUpperCase();}
+function lower(){document.getElementById("caseR").innerHTML=document.getElementById("caseT").value.toLowerCase();}
+function randomNum(){let min=+document.getElementById("min").value,max=+document.getElementById("max").value;document.getElementById("randR").innerHTML=Math.floor(Math.random()*(max-min+1))+min;}
+function add(){document.getElementById("calcR").innerHTML=+document.getElementById("n1").value + +document.getElementById("n2").value;}
+function sub(){document.getElementById("calcR").innerHTML=document.getElementById("n1").value-document.getElementById("n2").value;}
+function mul(){document.getElementById("calcR").innerHTML=document.getElementById("n1").value*document.getElementById("n2").value;}
+function div(){document.getElementById("calcR").innerHTML=document.getElementById("n1").value/document.getElementById("n2").value;}
+function temp(){let c=document.getElementById("celsius").value;document.getElementById("tempR").innerHTML=(c*9/5+32)+" Fahrenheit";}
+function kgToGram(){document.getElementById("kgR").innerHTML=(document.getElementById("kg").value*1000)+" Gram";}
+function feetToInch(){document.getElementById("feetR").innerHTML=(document.getElementById("feet").value*12)+" Inch";}
+function repeatText(){let t=document.getElementById("repText").value,n=document.getElementById("repNum").value;document.getElementById("repR").innerHTML=(t+" ").repeat(n);}
+function ageDays(){let d=new Date(document.getElementById("dob2").value);let days=Math.floor((new Date()-d)/86400000);document.getElementById("daysR").innerHTML=days+" Din";}
+function interest(){let p=document.getElementById("principal").value,r=document.getElementById("rate").value;document.getElementById("intR").innerHTML="Interest: "+(p*r/100).toFixed(0)+" Rupay";}
+function tip(){let b=document.getElementById("bill").value,t=document.getElementById("tipPer").value;document.getElementById("tipR").innerHTML="Tip: "+(b*t/100).toFixed(0)+" Rupay";}
+function area(){document.getElementById("areaR").innerHTML="Area: "+(document.getElementById("length").value*document.getElementById("width").value);}
+function square(){let n=document.getElementById("sqNum").value;document.getElementById("sqR").innerHTML=n*n;}
+function evenOdd(){let n=document.getElementById("eoNum").value;document.getElementById("eoR").innerHTML=n%2==0?"Even Number Hai":"Odd Number Hai";}
+function lucky(){document.getElementById("luckyR").innerHTML=Math.floor(Math.random()*100)+1;}
+</script>
 </body>
 </html>
