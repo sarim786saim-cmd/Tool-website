@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pak Tools - 20 Free Online Tools</title>
+<style>
+body{font-family:Arial;text-align:center;max-width:700px;margin:auto;padding:10px}
+.tool{border:2px solid #4CAF50;padding:20px;border-radius:15px;margin-bottom:20px}
+input,textarea{padding:10px;font-size:16px;margin:5px;width:85%}
+.small{width:70px}
+button{padding:10px 20px;background:#4CAF50;color:white;border:none;border-radius:8px;font-size:16px}
+</style>
+</head>
+<body>
+<h1 style="color:#4CAF50;">Pak Tools</h1>
+<p>20 Free Online Tools</p><hr>
+
+<div class="tool"><h2>1. Age Calculator</h2>
+<input class="small" type="number" id="day" placeholder="Day">
+<input class="small" type="number" id="month" placeholder="Month">
+<input class="small" type="number" id="year" placeholder="Year"><br>
+<button onclick="age()">Calculate</button><h3 id="r1"></h3></div>
+
+<div class="tool"><h2>2. Word Counter</h2>
+<textarea id="text" rows="4" placeholder="Write text here"></textarea><br>
+<button onclick="words()">Count</button><h3 id="r2"></h3></div>
+
+<div class="tool"><h2>3. BMI Calculator</h2>
+<input type="number" id="w" placeholder="Weight in KG">
+<input type="number" id="h" placeholder="Height in Feet"><br>
+<button onclick="bmi()">Check</button><h3 id="r3"></h3></div>
+
+<div class="tool"><h2>4. Percentage Calculator</h2>
+<input type="number" id="obt" placeholder="Obtained Marks">
+<input type="number" id="tot" placeholder="Total Marks"><br>
+<button onclick="per()">Calculate</button><h3 id="r4"></h3></div>
+
+<div class="tool"><h2>5. Simple Interest Calculator</h2>
+<input type="number" id="p" placeholder="Amount">
+<input type="number" id="rate" placeholder="Rate %">
+<input type="number" id="time" placeholder="Years"><br>
+<button onclick="interest()">Calculate</button><h3 id="r5"></h3></div>
+
+<div class="tool"><h2>6. Discount Calculator</h2>
+<input type="number" id="price" placeholder="Original Price">
+<input type="number" id="dis" placeholder="Discount %"><br>
+<button onclick="discount()">Calculate</button><h3 id="r6"></h3></div>
+
+<div class="tool"><h2>7. Temperature Converter</h2>
+<input type="number" id="c" placeholder="Celsius"><br>
+<button onclick="temp()">Convert to Fahrenheit</button><h3 id="r7"></h3></div>
+
+<div class="tool"><h2>8. KM to Miles Converter</h2>
+<input type="number" id="km" placeholder="Kilometers"><br>
+<button onclick="kmMiles()">Convert</button><h3 id="r8"></h3></div>
+
+<div class="tool"><h2>9. KG to Pounds Converter</h2>
+<input type="number" id="kg" placeholder="Kilograms"><br>
+<button onclick="kgLb()">Convert</button><h3 id="r9"></h3></div>
+
+<div class="tool"><h2>10. Password Generator</h2>
+<button onclick="pass()">Generate Password</button><h3 id="r10"></h3></div>
+
+<div class="tool"><h2>11. Random Number Generator</h2>
+<input type="number" id="min" placeholder="Minimum">
+<input type="number" id="max" placeholder="Maximum"><br>
+<button onclick="rand()">Generate</button><h3 id="r11"></h3></div>
+
+<div class="tool"><h2>12. Tip Calculator</h2>
+<input type="number" id="bill" placeholder="Bill Amount">
+<input type="number" id="tip" placeholder="Tip %"><br>
+<button onclick="tipCalc()">Calculate</button><h3 id="r12"></h3></div>
+
+<div class="tool"><h2>13. Area of Rectangle</h2>
+<input type="number" id="len" placeholder="Length">
+<input type="number" id="wid" placeholder="Width"><br>
+<button onclick="area()">Calculate</button><h3 id="r13"></h3></div>
+
+<div class="tool"><h2>14. Square and Cube Calculator</h2>
+<input type="number" id="num1" placeholder="Enter Number"><br>
+<button onclick="square()">Calculate</button><h3 id="r14"></h3></div>
+
+<div class="tool"><h2>15. Even or Odd Checker</h2>
+<input type="number" id="num2" placeholder="Enter Number"><br>
+<button onclick="evenOdd()">Check</button><h3 id="r15"></h3></div>
+
+<div class="tool"><h2>16. Reverse Text</h2>
+<input type="text" id="rev" placeholder="Write text"><br>
+<button onclick="reverseText()">Reverse</button><h3 id="r16"></h3></div>
+
+<div class="tool"><h2>17. Uppercase / Lowercase Converter</h2>
+<input type="text" id="caseText" placeholder="Write text"><br>
+<button onclick="caseConv()">Convert</button><h3 id="r17"></h3></div>
+
+<div class="tool"><h2>18. Multiplication Table</h2>
+<input type="number" id="tableNum" placeholder="Enter Number"><br>
+<button onclick="table()">Show Table</button><h3 id="r18"></h3></div>
+
+<div class="tool"><h2>19. Feet to Inches Converter</h2>
+<input type="number" id="feet" placeholder="Feet"><br>
+<button onclick="feetInch()">Convert</button><h3 id="r19"></h3></div>
+
+<div class="tool"><h2>20. Loan Calculator</h2>
+<input type="number" id="loan" placeholder="Loan Amount">
+<input type="number" id="months" placeholder="Months"><br>
+<button onclick="loanCalc()">Calculate Monthly</button><h3 id="r20"></h3></div>
+
+<p>© 2026 Pak Tools</p>
+
+<script>
+function v(id){return document.getElementById(id).value}
+function s(id,t){document.getElementById(id).innerHTML=t}
+function age(){let d=v("day"),m=v("month"),y=v("year");if(!d||!m||!y)return s("r1","Enter Day, Month and Year");let b=new Date(y,m-1,d),t=new Date(),a=t.getFullYear()-b.getFullYear();if(t.getMonth()<b.getMonth()||(t.getMonth()==b.getMonth()&&t.getDate()<b.getDate()))a--;s("r1","Your Age: "+a+" Years")}
+function words(){let t=v("text").trim();s("r2",t?"Words: "+t.split(/\s+/).length+" | Characters: "+t.length:"Write something")}
+function bmi(){let m=v("h")*0.3048,b=v("w")/(m*m);s("r3","Your BMI: "+b.toFixed(1))}
+function per(){s("r4","Percentage: "+(v("obt")/v("tot")*100).toFixed(2)+"%")}
+function interest(){let i=v("p")*v("rate")*v("time")/100;s("r5","Interest: "+i+" | Total: "+(+v("p")+i))}
+function discount(){let f=v("price")-(v("price")*v("dis")/100);s("r6","Final Price: "+f)}
+function temp(){s("r7",v("c")+"°C = "+(v("c")*9/5+32)+"°F")}
+function kmMiles(){s("r8",v("km")+" KM = "+(v("km")*0.621371).toFixed(2)+" Miles")}
+function kgLb(){s("r9",v("kg")+" KG = "+(v("kg")*2.20462).toFixed(2)+" Pounds")}
+function pass(){let c="ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789@#$",p="";for(let i=0;i<12;i++)p+=c[Math.floor(Math.random()*c.length)];s("r10",p)}
+function rand(){let a=+v("min"),b=+v("max");s("r11",Math.floor(Math.random()*(b-a+1))+a)}
+function tipCalc(){let t=v("bill")*v("tip")/100;s("r12","Tip: "+t+" | Total: "+(+v("bill")+t))}
+function area(){s("r13","Area: "+(v("len")*v("wid")))}
+function square(){let n=v("num1");s("r14","Square: "+n*n+" | Cube: "+n*n*n)}
+function evenOdd(){s("r15",v("num2")%2==0?"Even Number":"Odd Number")}
+function reverseText(){s("r16",v("rev").split("").reverse().join(""))}
+function caseConv(){s("r17",v("caseText").toUpperCase()+"<br>"+v("caseText").toLowerCase())}
+function table(){let n=v("tableNum"),o="";for(let i=1;i<=10;i++)o+=n+" x "+i+" = "+n*i+"<br>";s("r18",o)}
+function feetInch(){s("r19",v("feet")+" Feet = "+v("feet")*12+" Inches")}
+function loanCalc(){s("r20","Monthly Payment: "+(v("loan")/v("months")).toFixed(2))}
+</script>
+</body>
+</html>
